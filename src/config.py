@@ -28,7 +28,7 @@ EXP2_V_MEAN = np.array([1.0, 1.6, 2.2])  # type-mean valuation v~(a) (not specif
 EXP2_V_STD = np.array([0.3, 0.3, 0.3])  # std of Gaussian valuation law mu(v|a), frozen (not specified in the paper)
 EXP2_C_NO_CHASE = np.array([0.4, 0.8, 0.0])  # chartist weights c(a) when the target does not chase the price
 EXP2_PHI_CONST = np.array([1.2, 1.8, 1.6])  # constant chartist targets Phi(p,a) in the no-chasing regime
-EXP2_C_CHASE = np.array([0.4, 1.2, 0.0])  # chartist weights c(a) with Phi(p,a)=p (chasing regime)
+EXP2_C_CHASE = np.array([3.0, 3.0, 3.0])  # chartist weights c(a) with Phi(p,a)=p (chasing regime; not specified in the paper)
 EXP2_IOTA = np.array([0.5, 0.3, 0.4])  # fundamental weights iota(a) (not specified in the paper)
 EXP2_FUND = np.array([1.4, 1.5, 1.7])  # fundamentals f(a) (not specified in the paper)
 EXP2_H = 1.0  # herd weight h (not specified in the paper)
@@ -43,7 +43,9 @@ EXP2_INIT_STD = 0.8  # std of Gaussian initial holding law, mean s_bar (cleared 
 EXP2_T_END = 60.0  # integration horizon (numerical choice)
 EXP2_N_RECORD = 3000  # number of diagnostic records
 EXP2_DT_FRACTION = 0.5  # fraction of the explicit stability limit used as time step (numerical choice)
-EXP2_INIT_CAMP_OFFSET = np.array([1.0, -0.5, -1.0])  # per-camp offsets of the initial mean holding, re-centred so the market starts cleared (not specified in the paper)
+EXP2_INIT_CAMP_OFFSET = 0.3 * np.array(
+    [1.0, -0.5, -1.0]
+)  # per-camp offsets of the initial mean holding, re-centred so the market starts cleared (not specified in the paper)
 EXP2_PRICE_TOL = 1e-12  # tolerance of the implicit clearing-price solve, Eq. (56)
 
 # ---------------------------------------------------------------- Exp 3: adiabatic limit (Sec. 7-8)
@@ -52,7 +54,7 @@ EXP3_V_MEAN = np.array([1.0, 1.6, 2.2])  # type-mean valuation v~(a) (not specif
 EXP3_V_STD = np.array([0.3, 0.3, 0.3])  # valuation-law std (not specified in the paper)
 EXP3_C = np.array([0.4, 0.8, 0.0])  # chartist weights c(a), no chasing: Phi constant
 EXP3_PHI_CONST = np.array([1.2, 1.8, 1.6])  # constant chartist targets (no-chasing regime)
-EXP3_C_CHASE = np.array([0.4, 1.2, 0.0])  # chartist weights with Phi(p,a)=p
+EXP3_C_CHASE = np.array([3.0, 3.0, 3.0])  # chartist weights with Phi(p,a)=p (not specified in the paper)
 EXP3_IOTA = np.array([0.5, 0.3, 0.4])  # fundamental weights iota(a)
 EXP3_FUND = np.array([1.4, 1.5, 1.7])  # fundamentals f(a)
 EXP3_H = 1.0  # herd weight for the descent experiment
@@ -77,24 +79,28 @@ EXP4_LAMBDA = 1.0  # base switching rate
 EXP4_S_BAR = 0.5  # net supply, below kappa (v0 - r) = 1.5
 EXP4_BETA_GRID = np.linspace(0.0, 3.0, 301)  # beta axis of the phase diagram
 EXP4_ALPHA_GRID = np.linspace(-2.0, 2.0, 401)  # alpha axis of the phase diagram
-EXP4_M_GRID_POINTS = 20001  # grid on (-1,1) for root bracketing
 EXP4_M0_GRID = np.linspace(-0.95, 0.95, 39)  # initial tilts of the basin study
 EXP4_T_END = 60.0  # horizon of the tilt ODE
 EXP4_NORMAL_FORM_BETAS = np.array([1.02, 1.05, 1.1])  # beta values of the normal-form comparison
 EXP4_NORMAL_FORM_ALPHA_FRAC = 0.5  # alpha as a fraction of alpha_fold(beta) in the normal-form comparison
+EXP4_SWEEP_ALPHA_MAX = 1.5  # sweep of alpha between -max and +max in the hysteresis illustration (not specified in the paper)
+EXP4_V_STD = 0.3  # common valuation-law std used in the cross-check with the two-camp reduced model (not specified in the paper)
 EXP4_SWEEP_RATE = 0.002  # |d alpha/dt| of the quasi-static fundamental sweep (slow compared with 1/lambda)
 
-# ---------------------------------------------------------------- Exp 5: finite-N agent-based simulation (Sec. 2)
-EXP5_KAPPA = EXP1_KAPPA  # responsiveness kappa(a), as in Exp 1
-EXP5_V_MEAN = EXP1_V_MEAN  # type-mean valuations
-EXP5_V_STD = EXP1_V_STD  # valuation-law std
-EXP5_N_TYPE = EXP1_N_TYPE  # type law
-EXP5_S_BAR = EXP1_S_BAR  # net supply
-EXP5_THETA = EXP1_THETA  # temperature
-EXP5_INIT_STD = 1.0  # std of initial holdings before re-centring
-EXP5_N_LADDER = np.array([100, 300, 1000, 3000, 10000, 30000, 100000])  # number of traders N
-EXP5_N_SEEDS = 20  # independent repetitions per N
-EXP5_T_END = 40.0  # horizon (relaxation time is kappa <= 2)
-EXP5_T_BURN = 20.0  # burn-in before time averages
-EXP5_DT = 0.01  # Euler-Maruyama step
-EXP5_PRICE_WINDOW = 1.0  # window over which the integrated price is averaged
+# ---------------------------------------------------------------- Exp 5: finite-N agent-based market (Sec. 2.1, 2.3, Remark 2.2)
+EXP5_KAPPA = np.array([0.5, 1.0, 2.0])  # responsiveness kappa(a) (not specified in the paper)
+EXP5_V_MEAN = np.array([1.0, 1.5, 2.0])  # type-mean valuation (not specified in the paper)
+EXP5_V_STD = np.array([0.3, 0.4, 0.2])  # valuation std (not specified in the paper)
+EXP5_N_TYPE = np.array([0.3, 0.4, 0.3])  # type law (not specified in the paper)
+EXP5_S_BAR = 0.5  # net supply (not specified in the paper)
+EXP5_THETA = 0.5  # temperature (not specified in the paper)
+EXP5_INIT_STD = 1.0  # std of initial holdings before re-centring (not specified in the paper)
+EXP5_DT = 0.01  # Euler-Maruyama step (numerical choice)
+EXP5_T_END = 40.0  # horizon, long enough for relaxation (kappa <= 2, rate 1/kappa)
+EXP5_T_BURN = 20.0  # time after which price fluctuations are averaged (numerical choice)
+EXP5_N_LADDER_PAPER = [100, 316, 1000, 3162, 10000, 31623, 100000]  # N ladder 10^2..10^5 (not specified in the paper)
+EXP5_N_LADDER_RUN = [100, 316, 1000, 3162, 10000, 31623, 100000]  # executed ladder
+EXP5_SEEDS_PAPER = 20  # independent repetitions per N (not specified in the paper)
+EXP5_SEEDS_RUN = 20  # executed repetitions
+EXP5_N_BINS = 40  # histogram bins for the KL divergence of the pooled standardized holdings
+EXP5_MAIN_N = 100000  # N for the cleared-market time series plot

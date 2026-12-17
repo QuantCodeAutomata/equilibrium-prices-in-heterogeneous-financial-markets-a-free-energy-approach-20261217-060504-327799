@@ -1,0 +1,11 @@
+alpha,beta,regime,n_roots,n_stable,roots,stable_flags,max_distance_final_to_nearest_stable_root,n_distinct_attractors,basin_boundary_equals_unstable_root,unstable_root
+0.0,0.5,unique,1,1,0.000000,True,4.5639370697520085e-20,1,,
+0.4,0.5,unique,1,1,0.606393,True,3.3306690738754696e-16,1,,
+0.0,2.0,three,3,2,-0.957504;0.000000;0.957504,True;False;True,0.9575040240772688,3,True,0.0
+0.3,2.0,three,3,2,-0.907997;-0.310610;0.978312,True;False;True,9.992007221626409e-16,2,True,-0.3106104523294987
+-0.3,2.0,three,3,2,-0.978312;0.310610;0.907997,True;False;True,9.992007221626409e-16,2,True,0.3106104523294987
+0.8,2.0,unique,1,1,0.992405,True,0.0,1,,
+-0.8,2.0,unique,1,1,-0.992405,True,0.0,1,,
+0.0,3.0,three,3,2,-0.994902;0.000000;0.994902,True;False;True,0.994901528452629,3,True,0.0
+1.0,3.0,three,3,2,-0.952427;-0.530090;0.999327,True;False;True,2.220446049250313e-16,2,True,-0.5300902017103801
+0.1,1.0,unique,1,1,0.611812,True,2.220446049250313e-16,1,,

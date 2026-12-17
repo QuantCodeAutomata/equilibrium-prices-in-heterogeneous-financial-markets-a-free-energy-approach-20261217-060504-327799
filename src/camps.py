@@ -166,7 +166,9 @@ def logit_map(n: np.ndarray, m: CampModel) -> np.ndarray:
     return logit_fixed_point_of_energy(reduced_type_energy(n, m), m.theta)
 
 
-def damped_logit_iteration(n0: np.ndarray, m: CampModel, damping: float = 0.5, tol: float = 1e-13, max_iter: int = 200000) -> tuple[np.ndarray, bool]:
+def damped_logit_iteration(
+    n0: np.ndarray, m: CampModel, damping: float = 0.5, tol: float = 1e-13, max_iter: int = 200000
+) -> tuple[np.ndarray, bool]:
     """Damped fixed-point iteration n <- (1-d) n + d T(n); returns (n, converged)."""
     n = n0.copy()
     for _ in range(max_iter):

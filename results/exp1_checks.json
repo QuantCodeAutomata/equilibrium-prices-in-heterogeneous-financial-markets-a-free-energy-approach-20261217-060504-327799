@@ -1,0 +1,12 @@
+{
+  "strictly_decreasing": 1.0,
+  "max_abs_demand_error_vs_closed_form": 6.661338147750939e-16,
+  "max_abs_derivative_identity_error": 6.639133687258436e-13,
+  "max_abs_variance_error_vs_theta_kappa": 3.885780586188048e-16,
+  "demand_crossing_price_brentq": 1.2608695652173916,
+  "p_star_closed_form": 1.2608695652173916,
+  "log_partition_max_abs_error": 1.4432899320127035e-15,
+  "price_theta_spread": 0.000921257755915228,
+  "holding_std_ratio_largest_to_smallest_theta": 1.9999999999998697,
+  "dq_dt_grid_spacing": 0.08
+}

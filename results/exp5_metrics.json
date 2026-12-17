@@ -1,0 +1,27 @@
+{
+  "ladder": [
+    100,
+    316,
+    1000,
+    3162,
+    10000,
+    31623,
+    100000
+  ],
+  "n_seeds": 20,
+  "p_star_population": 1.2608695652173916,
+  "slope_price_rms_vs_N": -0.5008310877582421,
+  "slope_price_variance_vs_N": -1.0016621755164843,
+  "slope_price_std_in_time_vs_N": -0.5006007316463448,
+  "slope_time_mean_price_error_vs_N": -0.4810182256895853,
+  "slope_kl_vs_N": -0.9971261596029829,
+  "slope_kl_excess_over_binning_bias_vs_N": 2.1193506563619233e-05,
+  "max_abs_mean_holding_minus_s_bar": 8.881784197001252e-16,
+  "largest_N": 100000,
+  "largest_N_price_rms": 0.0012038431840992636,
+  "largest_N_kl": 0.00018508894050773902,
+  "largest_N_kl_perfect_sample_bias": 0.000195,
+  "largest_N_z_mean": 7.03840275067734e-05,
+  "largest_N_z_var": 1.004399352460199,
+  "runtime_seconds": 198.52130222320557
+}

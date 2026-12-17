@@ -7,8 +7,16 @@ from src.cara_gaussian import aggregate_demand, boltzmann_var, log_partition
 
 
 def simulate_exogenous_market(
-    v: np.ndarray, kappa: np.ndarray, omega: np.ndarray, n_type: np.ndarray, s_bar: float, theta: float,
-    q: np.ndarray, rho0: np.ndarray, t_end: float, n_record: int,
+    v: np.ndarray,
+    kappa: np.ndarray,
+    omega: np.ndarray,
+    n_type: np.ndarray,
+    s_bar: float,
+    theta: float,
+    q: np.ndarray,
+    rho0: np.ndarray,
+    t_end: float,
+    n_record: int,
 ) -> dict[str, np.ndarray]:
     """Integrate the trading equation with p_t = average reservation price (clearing for a cleared start).
 
@@ -43,10 +51,17 @@ def simulate_exogenous_market(
 
 
 def demand_curve_checks(
-    prices: np.ndarray, v: np.ndarray, kappa: np.ndarray, omega: np.ndarray, n_type: np.ndarray, theta: float,
-    q: np.ndarray, fd_step: float,
+    prices: np.ndarray,
+    v: np.ndarray,
+    kappa: np.ndarray,
+    omega: np.ndarray,
+    n_type: np.ndarray,
+    theta: float,
+    q: np.ndarray,
+    fd_step: float,
 ) -> dict[str, float]:
     """Lemma 4.1 on the grid: strict decrease of aggregate demand and d/dp E[q|v,a] = -Var/theta (central differences)."""
+
     def demand_fibres(p: float) -> tuple[np.ndarray, np.ndarray]:
         rho_hat = fp.boltzmann_law(q, v, kappa, p, theta)
         return fp.fibre_moments(rho_hat, q)

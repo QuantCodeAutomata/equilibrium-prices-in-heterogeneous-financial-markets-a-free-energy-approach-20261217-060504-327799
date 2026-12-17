@@ -83,7 +83,9 @@ def population_expectation(per_fibre: np.ndarray, n_type: np.ndarray, omega: np.
     return float(np.sum(n_type[:, None] * omega * per_fibre))
 
 
-def mean_reservation_price(rho: np.ndarray, v: np.ndarray, kappa: np.ndarray, q: np.ndarray, n_type: np.ndarray, omega: np.ndarray) -> float:
+def mean_reservation_price(
+    rho: np.ndarray, v: np.ndarray, kappa: np.ndarray, q: np.ndarray, n_type: np.ndarray, omega: np.ndarray
+) -> float:
     """Population average of reservation prices, the clearing price p_t of Eq. (12) for a cleared market."""
     return population_expectation(fibre_expectation(rho, reservation_price(q, v, kappa), q), n_type, omega)
 
@@ -111,7 +113,9 @@ def trading_free_energy_per_fibre(rho: np.ndarray, p: float, v: np.ndarray, kapp
     return ((-utility(q, p, v, kappa)) * rho + theta * _xlogx(rho)).sum(axis=-1) * h
 
 
-def zero_cost_free_energy(rho: np.ndarray, v: np.ndarray, kappa: np.ndarray, theta: float, q: np.ndarray, n_type: np.ndarray, omega: np.ndarray) -> float:
+def zero_cost_free_energy(
+    rho: np.ndarray, v: np.ndarray, kappa: np.ndarray, theta: float, q: np.ndarray, n_type: np.ndarray, omega: np.ndarray
+) -> float:
     """F_1^0 = -int W rho nu + theta int rho log rho nu with W = int_0^q w = v q - q^2/(2 kappa) (Eq. 23)."""
     h = q[1] - q[0]
     w_pot = v[:, :, None] * q[None, None, :] - q[None, None, :] ** 2 / (2 * kappa[:, None, None])
@@ -119,7 +123,9 @@ def zero_cost_free_energy(rho: np.ndarray, v: np.ndarray, kappa: np.ndarray, the
     return population_expectation(per_fibre, n_type, omega)
 
 
-def trading_dissipation(rho: np.ndarray, p: float, v: np.ndarray, kappa: np.ndarray, theta: float, q: np.ndarray, n_type: np.ndarray, omega: np.ndarray) -> float:
+def trading_dissipation(
+    rho: np.ndarray, p: float, v: np.ndarray, kappa: np.ndarray, theta: float, q: np.ndarray, n_type: np.ndarray, omega: np.ndarray
+) -> float:
     """D_q = int rho (d_q dF/drho)^2 nu (Eq. 20), evaluated at the faces as sum J^2/rho_face dq."""
     h = q[1] - q[0]
     f = flux(rho, p, v, kappa, theta, q)

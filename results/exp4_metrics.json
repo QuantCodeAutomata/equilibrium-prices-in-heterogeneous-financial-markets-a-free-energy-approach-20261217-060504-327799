@@ -1,0 +1,25 @@
+{
+  "phase_diagram": {
+    "grid_cells": 120701,
+    "cells_compared": 119116,
+    "fraction_count_matches_theorem_8_3": 1.0,
+    "max_roots": 3,
+    "cells_with_three_roots": 22820
+  },
+  "hysteresis": {
+    "beta": 2.0,
+    "alpha_fold": 0.532839975353552,
+    "sweep_rate": 0.002,
+    "jump_alpha_up": 0.55335,
+    "jump_alpha_down": -0.55335,
+    "hysteresis_width_in_alpha": 1.1067,
+    "predicted_width_in_alpha": 1.065679950707104,
+    "f_balanced": 2.5,
+    "window_half_width_in_f": 0.532839975353552,
+    "price_jump_at_fold": 0.8561260612082457
+  },
+  "beta": 2.0,
+  "alpha_at_balanced_fundamental": 0.0,
+  "attainability_bound_kappa_v0_minus_r": 1.5,
+  "s_bar": 0.5
+}

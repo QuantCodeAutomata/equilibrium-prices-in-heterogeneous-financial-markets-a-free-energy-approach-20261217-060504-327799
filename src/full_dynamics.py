@@ -23,7 +23,9 @@ def camp_mean_reservation(rho: np.ndarray, v: np.ndarray, omega: np.ndarray, m: 
     return (omega * fp.fibre_expectation(rho, fp.reservation_price(q, v, m.kappa), q)).sum(axis=1)
 
 
-def solve_clearing_price(f1_at_zero: np.ndarray, mean_q: np.ndarray, mean_w: np.ndarray, n: np.ndarray, m: cp.CampModel) -> tuple[float, np.ndarray]:
+def solve_clearing_price(
+    f1_at_zero: np.ndarray, mean_q: np.ndarray, mean_w: np.ndarray, n: np.ndarray, m: cp.CampModel
+) -> tuple[float, np.ndarray]:
     """Solve the implicit clearing equation (56) p = sum_a n E[w|a] + sum_a d_t n(a) E[q|a] by Brent root finding.
 
     F_1a depends on p through -U: F_1a(p) = F_1a(0) + p E[q|a]. Returns (price, d_t n at that price).
@@ -62,8 +64,15 @@ def advance_types(n: np.ndarray, energy: np.ndarray, m: cp.CampModel, dt: float,
 
 
 def simulate_full_dynamics(
-    m: cp.CampModel, v: np.ndarray, omega: np.ndarray, q: np.ndarray, rho0: np.ndarray, n0: np.ndarray,
-    t_end: float, n_record: int, dt_fraction: float,
+    m: cp.CampModel,
+    v: np.ndarray,
+    omega: np.ndarray,
+    q: np.ndarray,
+    rho0: np.ndarray,
+    n0: np.ndarray,
+    t_end: float,
+    n_record: int,
+    dt_fraction: float,
 ) -> dict[str, np.ndarray]:
     """Integrate trading (explicit finite volume), migration (explicit Euler) and the implicit price (56).
 
